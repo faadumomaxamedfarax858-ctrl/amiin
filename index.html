@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>System Frontend</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <h1>System</h1>
+          <p>Frontend</p>
+        </div>
+        <nav class="menu">
+          <button class="menu-item active" data-section="dashboard">Dashboard</button>
+          <button class="menu-item" data-section="reports">Reports</button>
+          <button class="menu-item" data-section="users">Users</button>
+          <button class="menu-item" data-section="settings">Settings</button>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <h2 id="section-title">Dashboard</h2>
+            <p>Welcome to your system front end.</p>
+          </div>
+          <button class="action-button" id="toggle-theme">Toggle Theme</button>
+        </header>
+
+        <section class="content" id="content-area">
+          <div class="info-grid">
+            <article class="card">
+              <h3>Active Users</h3>
+              <p id="active-users">128</p>
+            </article>
+            <article class="card">
+              <h3>New Reports</h3>
+              <p id="new-reports">34</p>
+            </article>
+            <article class="card">
+              <h3>System Status</h3>
+              <p id="system-status">Healthy</p>
+            </article>
+          </div>
+
+          <div class="panel" id="dashboard-panel">
+            <h3>Quick Actions</h3>
+            <div class="panel-body">
+              <button class="panel-button" id="send-notice">Send Notice</button>
+              <button class="panel-button" id="generate-report">Generate Report</button>
+              <button class="panel-button" id="reset-data">Reset Values</button>
+            </div>
+          </div>
+
+          <div class="panel hidden" id="reports-panel">
+            <h3>Monthly Reports</h3>
+            <p>Here you can view report summaries and export them.</p>
+          </div>
+
+          <div class="panel hidden" id="users-panel">
+            <h3>User Management</h3>
+            <form class="form-grid" id="user-form">
+              <label>
+                Name
+                <input type="text" id="user-name" placeholder="Add user name" />
+              </label>
+              <label>
+                Role
+                <select id="user-role">
+                  <option value="admin">Admin</option>
+                  <option value="editor">Editor</option>
+                  <option value="viewer">Viewer</option>
+                </select>
+              </label>
+              <button type="submit" class="panel-button">Add User</button>
+            </form>
+            <div id="user-message" class="message"></div>
+          </div>
+
+          <div class="panel hidden" id="settings-panel">
+            <h3>Settings</h3>
+            <p>Configure your frontend behavior and appearance.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
